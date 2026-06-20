@@ -1,0 +1,153 @@
+<!-- Dashboard Content -->
+<div class="dashboard-container mb-5">
+  {{ authService.currentUser()?.firstName }}
+  <!-- Top Stats -->
+  <section class="dashboard-header">
+    <div class="container-fluid">
+      <div class="row mb-4">
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-card-icon income">
+              <i class="fas fa-arrow-down"></i>
+            </div>
+            <div class="stat-card-content">
+              <div class="stat-card-label">Monthly Expenses</div>
+              <div class="stat-card-value">₦{{ totalExpenses() | number:'1.2-2' }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-card-icon warning">
+              <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="stat-card-content">
+              <div class="stat-card-label">Budget Used</div>
+              <div class="stat-card-value">{{ budgetUsed() }}%</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-card-icon success">
+              <i class="fas fa-wallet"></i>
+            </div>
+            <div class="stat-card-content">
+              <div class="stat-card-label">Balance</div>
+              <div class="stat-card-value">₦{{ balance() | number:'1.2-2' }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-card">
+            <div class="stat-card-icon info">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="stat-card-content">
+              <div class="stat-card-label">Saved This Month</div>
+              <div class="stat-card-value">₦{{ totalSavings() | number:'1.2-2' }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container-fluid mt-5">
+    <div class="row">
+      <!-- Spending by Category -->
+      <div class="col-lg-6">
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <h5>Spending by Category</h5>
+            <a routerLink="/transactions" class="view-more">View More</a>
+          </div>
+          <div class="dashboard-card-body">
+
+            @for(category of categories(); track category.id) {
+            <div class="category-item">
+              <div class="category-info">
+                <div class="category-name"><i [class]="getCategoryIcon(category.category_name)"></i> {{
+                  category.category_name
+                  | titlecase }}
+                </div>
+                <div class="category-progress">
+                  <div class="progress">
+                    <div class="progress-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="category-amount">₦{{ category.total_amount | number:'1.2-2' }}</div>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="col-lg-6">
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <h5>Recent Transactions</h5>
+            <a routerLink="/transactions" class="view-more">View All</a>
+          </div>
+          <div class="dashboard-card-body">
+            @for(expense of expenses().slice(0,6); track expense.id) {
+            <div class="transaction-item">
+              <div class="transaction-icon food">
+                <i [class]="getCategoryIcon(expense.category!.name)"></i>
+              </div>
+              <div class="transaction-details">
+                <div class="transaction-name">{{ expense.description | titlecase }}</div>
+                <div class="transaction-date">{{ expense.date | date: 'fullDate' }}</div>
+              </div>
+              <div class="transaction-amount">-₦{{ expense.amount | number:'1.2-2' }}</div>
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Budget Overview -->
+    <div class="row mt-4">
+      <div class="col-12">
+        <div class="dashboard-card">
+          <div class="dashboard-card-header">
+            <h5>Budget Overview</h5>
+            <a href="budget.html" class="view-more">Manage Budgets</a>
+          </div>
+          <div class="dashboard-card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="budget-item">
+                  <div class="budget-header">
+                    <span class="budget-name">Food & Dining</span>
+                    <span class="budget-amount">₦856 / ₦1,200</span>
+                  </div>
+                  <div class="progress budget-progress">
+                    <div class="progress-bar bg-success" role="progressbar" aria-valuenow="71" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="budget-item">
+                  <div class="budget-header">
+                    <span class="budget-name">Transportation</span>
+                    <span class="budget-amount">₦612 / ₦800</span>
+                  </div>
+                  <div class="progress budget-progress">
+                    <div class="progress-bar bg-warning" role="progressbar" aria-valuenow="77" aria-valuemin="0"
+                      aria-valuemax="100"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

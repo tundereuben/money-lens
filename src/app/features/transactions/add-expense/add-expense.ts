@@ -1,0 +1,196 @@
+import { Component, inject, signal, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Transaction } from '../../../core/services/transaction';
+import { Category } from '../../../core/models/category.model';
+import { Expense } from '../../../core/models/expense.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CATEGORY_ICON_MAP } from '../../../shared/constants/category-icons';
+
+@Component({
+  selector: 'app-add-expense',
+  standalone: true,
+  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  templateUrl: './add-expense.html',
+  styleUrl: './add-expense.css',
+})
+export class AddExpense implements OnInit {
+  private transactionService = inject(Transaction);
+  private router = inject(Router);
+
+  addExpensePayload: Expense = {
+    description: '',
+    amount: 0,
+    category_id: 0,
+    date: '',
+    payment_method_id: 0,
+    notes: '',
+    account_id: 0,
+    time: '',
+  }
+
+  selectedCategory = signal<Category>({
+    id: 0,
+    name: '',
+    icon: '',
+  });
+
+  categories = signal<Category[]>([]);
+
+  addExpenseForm!: FormGroup;
+  expense_id: number | undefined = undefined;
+
+  constructor(
+    private fb: FormBuilder,
+    private route: ActivatedRoute
+  ) { }
+
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      this.expense_id = +id;
+      this.getExpense(+id);
+    }
+    this.createAddExpenseForm();
+    this.fetchCategories();
+  }
+
+  getExpense(id: number) {
+    this.transactionService.getExpenseById(id).subscribe({
+      next: (response: Expense) => {
+        this.addExpenseForm.patchValue(response);
+        this.selectedCategory.set({
+          id: response.category_id,
+          name: response.category?.name || '',
+          icon: response.category?.icon || '',
+        });
+      },
+      error: (error: any) => {
+        console.error('get expense failed', error);
+      },
+    });
+  }
+
+
+  fetchCategories() {
+    this.transactionService.getCategories().subscribe({
+      next: (response: Category[]) => {
+        const categoriesWithIcons = response.map((category: Category) => {
+          return {
+            ...category,
+            icon: CATEGORY_ICON_MAP[category.name]
+          };
+        });
+        this.categories.set(categoriesWithIcons);
+      },
+      error: (error: any) => {
+        console.error('categories failed', error);
+      },
+    });
+  }
+
+
+  createAddExpenseForm() {
+    this.addExpenseForm = this.fb.group({
+      description: ['', Validators.required],
+      amount: ['', Validators.required],
+      category_id: ['', Validators.required],
+      date: ['', Validators.required],
+      payment_method_id: [''],
+      notes: [''],
+      account_id: [''],
+      time: [''],
+    });
+  }
+
+  saveExpense() {
+    this.addExpensePayload = { ...this.addExpenseForm.value }
+    this.addExpensePayload.category_id = this.selectedCategory().id;
+
+    if (!this.expense_id) {
+      this.addExpense()
+    } else {
+      this.updateExpense();
+    }
+
+
+  }
+
+  addExpense() {
+    this.transactionService.addExpense(this.addExpensePayload).subscribe({
+      next: (response: any) => {
+        console.log('add expense success ', response);
+        this.addExpensePayload = {
+          description: '',
+          amount: 0,
+          category_id: 0,
+          date: '',
+          payment_method_id: 0,
+          notes: '',
+          account_id: 0,
+          time: '',
+        };
+
+        this.selectedCategory.set({
+          id: 0,
+          name: '',
+          icon: '',
+        });
+
+        this.addExpenseForm.reset();
+      },
+      error: (error: any) => {
+        console.error('add expense failed', error);
+      },
+    });
+  }
+
+  updateExpense() {
+    if (!this.expense_id) return;
+    const updatePayload = {
+      amount: this.addExpensePayload.amount,
+      description: this.addExpensePayload.description,
+      category_id: this.addExpensePayload.category_id,
+    }
+    this.transactionService.editExpense(this.expense_id, updatePayload).subscribe({
+      next: (response: any) => {
+        console.log('update expense success ', response);
+        this.addExpensePayload = {
+          description: '',
+          amount: 0,
+          category_id: 0,
+          date: '',
+          payment_method_id: 0,
+          notes: '',
+          account_id: 0,
+          time: '',
+        };
+
+        this.selectedCategory.set({
+          id: 0,
+          name: '',
+          icon: '',
+        });
+
+        this.addExpenseForm.reset();
+        this.router.navigate(['/transactions']);
+      },
+      error: (error: any) => {
+        console.error('update expense failed', error);
+      },
+    });
+  }
+
+  selectCategory(category: Category) {
+    this.selectedCategory.set(category);
+  }
+
+  clearForm() {
+    this.addExpenseForm.reset();
+    this.selectedCategory.set({
+      id: 0,
+      name: '',
+      icon: '',
+    });
+  }
+}

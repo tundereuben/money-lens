@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/"><i class="fas fa-search"></i> MoneyLens</a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        @if(authService.isAuthenticated()) {
+        <li class="nav-item"><a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/add-expense" routerLinkActive="active">Add Expense</a>
+        </li>
+        <li class="nav-item"><a class="nav-link" routerLink="/transactions" routerLinkActive="active">Transactions</a>
+        </li>
+        <li class="nav-item"><a class="nav-link" routerLink="/reports" routerLinkActive="active">Reports</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/budget" routerLinkActive="active">Budget</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/settings" routerLinkActive="active">Settings</a></li>
+        <li class="nav-item">
+          <a class="btn btn-signup ms-2" (click)="logout()">Logout</a>
+        </li>
+        }
+        @else {
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/login">Login</a></li>
+        <li class="nav-item">
+          <a class="btn btn-signup ms-2" href="/register">Sign Up Free</a>
+        </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>

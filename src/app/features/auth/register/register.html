@@ -1,0 +1,42 @@
+<section class="auth-section">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6">
+                <div class="auth-card">
+                    <h2>Create your account</h2>
+                    <p>Start tracking expenses, setting budgets, and growing smarter with ExpenseFlow.</p>
+                    <form (ngSubmit)="register()">
+                        <input type="text" [(ngModel)]="registerPayload.first_name" name="first_name" class="auth-input"
+                            placeholder="First name" required>
+                        <input type="text" [(ngModel)]="registerPayload.last_name" name="last_name" class="auth-input"
+                            placeholder="Last name" required>
+                        <input type="email" [(ngModel)]="registerPayload.email" name="email" class="auth-input"
+                            placeholder="Email address" required>
+                        <input type="password" [(ngModel)]="registerPayload.password" name="password" class="auth-input"
+                            placeholder="Password" required>
+                        <input type="password" [(ngModel)]="registerPayload.confirmPassword" name="confirmPassword"
+                            class="auth-input" placeholder="Confirm password" required>
+                        <div class="button-group">
+                            <button type="submit" class="btn-submit">Create Account</button>
+                            <a routerLink="/login" class="btn-secondary">Login</a>
+                        </div>
+                    </form>
+                    <div class="auth-switch">
+                        Already have an account? <a routerLink="/login">Login here</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="auth-sidebar">
+                    <h4>Manage money with confidence</h4>
+                    <p>Join ExpenseFlow in seconds and start organizing your spending, budgets, and savings goals.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Personalized budget planning</li>
+                        <li><i class="fas fa-check-circle"></i> Transaction insights and reports</li>
+                        <li><i class="fas fa-check-circle"></i> Simple, secure signup</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

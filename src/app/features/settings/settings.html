@@ -1,0 +1,327 @@
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <h1>Settings</h1>
+    <p>Manage your account and preferences</p>
+  </div>
+</div>
+
+<div class="container mt-5 pb-5">
+  <div class="row">
+    <!-- Settings Menu -->
+    <div class="col-lg-3">
+      <div class="settings-menu">
+        <a href="#profile" class="settings-menu-item active">
+          <i class="fas fa-user"></i> Profile
+        </a>
+        <a href="#account" class="settings-menu-item"> <i class="fas fa-cog"></i> Account </a>
+        <a href="#preferences" class="settings-menu-item">
+          <i class="fas fa-sliders-h"></i> Preferences
+        </a>
+        <a href="#notifications" class="settings-menu-item">
+          <i class="fas fa-bell"></i> Notifications
+        </a>
+        <a href="#security" class="settings-menu-item"> <i class="fas fa-lock"></i> Security </a>
+        <a href="#connected-apps" class="settings-menu-item">
+          <i class="fas fa-plug"></i> Connected Apps
+        </a>
+        <a href="#about" class="settings-menu-item"> <i class="fas fa-info-circle"></i> About </a>
+      </div>
+    </div>
+
+    <!-- Settings Content -->
+    <div class="col-lg-9">
+      <!-- Profile Section -->
+      <div class="settings-section">
+        <h4 id="profile">Profile</h4>
+        <div class="settings-card">
+          <div class="profile-header">
+            <div class="profile-avatar">
+              <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="profile-info">
+              <h5>John Doe</h5>
+              <p>john.doe@example.com</p>
+              <button class="btn-change-avatar">Change Avatar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h5>Personal Information</h5>
+          <form>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" value="John" />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" value="Doe" />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" value="john.doe@example.com" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Phone</label>
+              <input type="tel" class="form-control" value="+1 (555) 123-4567" />
+            </div>
+            <button type="button" class="btn-save">Save Changes</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Account Section -->
+      <div class="settings-section mt-5">
+        <h4 id="account">Account</h4>
+        <div class="settings-card">
+          <h5>Subscription Plan</h5>
+          <div class="plan-info">
+            <div class="plan-details">
+              <span class="plan-name">Pro Plan</span>
+              <span class="plan-price">₦9.99/month</span>
+            </div>
+            <div class="plan-actions">
+              <button class="btn-secondary">Upgrade</button>
+              <button class="btn-secondary">View Details</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h5>Linked Accounts</h5>
+          <div class="linked-account">
+            <div class="account-info">
+              <i class="fas fa-university"></i>
+              <div>
+                <div class="account-name">Chase Bank</div>
+                <div class="account-number">Checking ••••••••1234</div>
+              </div>
+            </div>
+            <button class="btn-secondary">Remove</button>
+          </div>
+          <div class="linked-account">
+            <div class="account-info">
+              <i class="fas fa-credit-card"></i>
+              <div>
+                <div class="account-name">Visa Card</div>
+                <div class="account-number">Credit Card ••••••••5678</div>
+              </div>
+            </div>
+            <button class="btn-secondary">Remove</button>
+          </div>
+          <button class="btn-primary-custom">Add Account</button>
+        </div>
+      </div>
+
+      <!-- Preferences Section -->
+      <div class="settings-section mt-5">
+        <h4 id="preferences">Preferences</h4>
+        <div class="settings-card">
+          <h5>Display Settings</h5>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>Currency</span>
+              <small>Choose your preferred currency</small>
+            </div>
+            <select class="form-select form-select-sm">
+              <option selected>USD (₦)</option>
+              <option>EUR (€)</option>
+              <option>GBP (£)</option>
+              <option>CAD (C₦)</option>
+              <option>AUD (A₦)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>Date Format</span>
+              <small>How dates appear in the app</small>
+            </div>
+            <select class="form-select form-select-sm">
+              <option selected>MM/DD/YYYY</option>
+              <option>DD/MM/YYYY</option>
+              <option>YYYY-MM-DD</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <div class="setting-label">
+              <span>Theme</span>
+              <small>Choose your preferred theme</small>
+            </div>
+            <select class="form-select form-select-sm">
+              <option selected>Light</option>
+              <option>Dark</option>
+              <option>Auto</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications Section -->
+      <div class="settings-section mt-5">
+        <h4 id="notifications">Notifications</h4>
+        <div class="settings-card">
+          <h5>Email Notifications</h5>
+          <div class="toggle-item">
+            <div class="toggle-label">
+              <span>Weekly Expense Summary</span>
+              <small>Get a summary of your spending every week</small>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" checked />
+            </div>
+          </div>
+          <div class="toggle-item">
+            <div class="toggle-label">
+              <span>Budget Alerts</span>
+              <small>Receive alerts when you exceed budget limits</small>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" checked />
+            </div>
+          </div>
+          <div class="toggle-item">
+            <div class="toggle-label">
+              <span>Large Transaction Alerts</span>
+              <small>Get notified of large expenses</small>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" />
+            </div>
+          </div>
+          <div class="toggle-item">
+            <div class="toggle-label">
+              <span>Monthly Reports</span>
+              <small>Receive detailed monthly spending reports</small>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" checked />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Section -->
+      <div class="settings-section mt-5">
+        <h4 id="security">Security</h4>
+        <div class="settings-card">
+          <h5>Password</h5>
+          <button class="btn-secondary">Change Password</button>
+        </div>
+
+        <div class="settings-card">
+          <h5>Two-Factor Authentication</h5>
+          <div class="security-status">
+            <span class="status-inactive">Not Enabled</span>
+            <p>Add an extra layer of security to your account</p>
+            <button class="btn-primary-custom">Enable 2FA</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h5>Login Activity</h5>
+          <div class="login-activity">
+            <div class="activity-item">
+              <div class="activity-info">
+                <span class="device">Chrome on Windows</span>
+                <span class="ip">192.168.1.1</span>
+              </div>
+              <span class="time">2 hours ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-info">
+                <span class="device">Safari on iPhone</span>
+                <span class="ip">203.0.113.42</span>
+              </div>
+              <span class="time">1 day ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected Apps Section -->
+      <div class="settings-section mt-5">
+        <h4 id="connected-apps">Connected Apps</h4>
+        <div class="settings-card">
+          <h5>Third-Party Integrations</h5>
+          <p class="text-muted">Apps and services connected to your ExpenseFlow account</p>
+          <div class="app-item">
+            <div class="app-icon">
+              <i class="fas fa-file-excel"></i>
+            </div>
+            <div class="app-details">
+              <span class="app-name">Google Sheets Sync</span>
+              <span class="app-desc">Automatically sync expenses to Google Sheets</span>
+            </div>
+            <button class="btn-secondary">Connected</button>
+          </div>
+          <div class="app-item">
+            <div class="app-icon">
+              <i class="fas fa-slack"></i>
+            </div>
+            <div class="app-details">
+              <span class="app-name">Slack Notifications</span>
+              <span class="app-desc">Receive budget alerts on Slack</span>
+            </div>
+            <button class="btn-secondary">Connect</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Section -->
+      <div class="settings-section mt-5">
+        <h4 id="about">About</h4>
+        <div class="settings-card">
+          <h5>About ExpenseFlow</h5>
+          <p>
+            ExpenseFlow is a smart expense tracking application designed to help you take control of
+            your finances.
+          </p>
+          <div class="about-info">
+            <div class="about-item">
+              <span class="label">Version</span>
+              <span class="value">2.1.0</span>
+            </div>
+            <div class="about-item">
+              <span class="label">Last Updated</span>
+              <span class="value">May 25, 2026</span>
+            </div>
+            <div class="about-item">
+              <span class="label">Account Created</span>
+              <span class="value">January 15, 2024</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h5>Help & Support</h5>
+          <div class="support-links">
+            <a href="#" class="support-link">
+              <i class="fas fa-question-circle"></i> Help Center
+            </a>
+            <a href="#" class="support-link"> <i class="fas fa-envelope"></i> Contact Support </a>
+            <a href="#" class="support-link">
+              <i class="fas fa-file-contract"></i> Privacy Policy
+            </a>
+            <a href="#" class="support-link">
+              <i class="fas fa-balance-scale"></i> Terms of Service
+            </a>
+          </div>
+        </div>
+
+        <div class="settings-card danger-zone">
+          <h5>Danger Zone</h5>
+          <div class="danger-action">
+            <div>
+              <p class="mb-1"><strong>Delete Account</strong></p>
+              <p class="text-muted">Permanently delete your account and all data</p>
+            </div>
+            <button class="btn-danger">Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

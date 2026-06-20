@@ -1,0 +1,122 @@
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <h1>Add New Expense</h1>
+    <p>Track your spending and stay within budget</p>
+  </div>
+</div>
+
+<!-- Form Section -->
+<div class="container mt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="form-card">
+        <form [formGroup]="addExpenseForm">
+          <!-- Quick Categories -->
+          <div class="quick-categories mb-4">
+            <label class="form-label fw-bold">Select Category</label>
+            <div class="category-buttons">
+
+              @for (category of categories(); track $index) {
+              <button type="button" (click)="selectCategory(category)" class="category-btn"
+                [ngClass]="{active: selectedCategory()?.id === category.id}">
+                <i class="{{ category.icon }}"></i>
+                <span>{{ category.name | titlecase }}</span>
+              </button>
+              }
+            </div>
+          </div>
+
+          <!-- Amount -->
+          <div class="mb-3">
+            <label for="amount" class="form-label">Amount</label>
+            <div class="input-group amount-input">
+              <span class="input-group-text">₦</span>
+              <input formControlName="amount" name="amount" type="number" class="form-control" id="amount"
+                placeholder="0.00" step="0.01" />
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <input formControlName="description" name="description" type="text" class="form-control" id="description"
+              placeholder="What did you spend this on?" />
+          </div>
+
+          <!-- Date -->
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="date" class="form-label">Date</label>
+              <input formControlName="date" name="date" type="date" class="form-control" id="date" />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="time" class="form-label">Time</label>
+              <input formControlName="time" name="time" type="time" class="form-control" id="time" />
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="mb-3">
+            <label for="payment" class="form-label">Payment Method</label>
+            <select formControlName="payment_method_id" name="payment_method_id" class="form-select" id="payment">
+              <option selected>Choose a payment method</option>
+              <option value="cash">Cash</option>
+              <option value="debit">Debit Card</option>
+              <option value="credit">Credit Card</option>
+              <option value="wallet">Mobile Wallet</option>
+              <option value="bank">Bank Transfer</option>
+            </select>
+          </div>
+
+          <!-- Account -->
+          <div class="mb-3">
+            <label for="account" class="form-label">Account</label>
+            <select formControlName="account_id" name="account_id" class="form-select" id="account">
+              <option selected>Select account</option>
+              <option value="checking">Checking Account</option>
+              <option value="savings">Savings Account</option>
+              <option value="credit1">Credit Card (Visa)</option>
+              <option value="credit2">Credit Card (Mastercard)</option>
+            </select>
+          </div>
+
+          <!-- Receipt Upload -->
+          <div class="mb-4">
+            <label class="form-label">Receipt (Optional)</label>
+            <div class="upload-box">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <p>Drag and drop receipt image here or click to upload</p>
+              <input type="file" class="form-control" accept="image/*" />
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="mb-4">
+            <label for="notes" class="form-label">Notes</label>
+            <textarea formControlName="notes" name="notes" class="form-control" id="notes" rows="3"
+              placeholder="Add any additional notes..."></textarea>
+          </div>
+
+          <!-- Buttons -->
+          <div class="button-group">
+            <button type="submit" class="btn-submit" (click)="saveExpense()">Add Expense</button>
+            <button type="reset" class="btn-secondary" (click)="clearForm()">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tips Section -->
+      <div class="tips-section mt-5">
+        <h5>Tips for Better Expense Tracking</h5>
+        <ul>
+          <li>Add expenses as soon as possible to avoid forgetting</li>
+          <li>Use accurate descriptions for better insights</li>
+          <li>Upload receipts to verify transactions</li>
+          <li>Review weekly to stay on top of your spending</li>
+          <li>Set category budgets to control spending</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
