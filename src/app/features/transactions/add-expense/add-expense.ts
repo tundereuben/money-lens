@@ -6,6 +6,7 @@ import { Category } from '../../../core/models/category.model';
 import { Expense } from '../../../core/models/expense.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CATEGORY_ICON_MAP } from '../../../shared/constants/category-icons';
+import { Alert } from '../../../core/services/alert';
 
 @Component({
   selector: 'app-add-expense',
@@ -17,6 +18,7 @@ import { CATEGORY_ICON_MAP } from '../../../shared/constants/category-icons';
 export class AddExpense implements OnInit {
   private transactionService = inject(Transaction);
   private router = inject(Router);
+  private alertsService = inject(Alert);
 
   addExpensePayload: Expense = {
     description: '',
@@ -138,9 +140,11 @@ export class AddExpense implements OnInit {
         });
 
         this.addExpenseForm.reset();
+        this.alertsService.success('Expense added successfully');
       },
       error: (error: any) => {
         console.error('add expense failed', error);
+        this.alertsService.error('Failed to add expense');
       },
     });
   }
@@ -173,10 +177,12 @@ export class AddExpense implements OnInit {
         });
 
         this.addExpenseForm.reset();
+        this.alertsService.success('Expense updated successfully');
         this.router.navigate(['/transactions']);
       },
       error: (error: any) => {
         console.error('update expense failed', error);
+        this.alertsService.error('Failed to update expense');
       },
     });
   }

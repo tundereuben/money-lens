@@ -2476,6 +2476,30 @@ footer {
     color: var(--primary);
 }
 
+.p-toast-message {
+    background: #1f2937 !important;
+    color: white !important;
+    border-radius: 8px;
+}
+
+.p-toast-message-content {
+    padding: 5px;
+}
+
+.p-toast-message-success {
+    background: #22c55e !important;
+}
+
+.p-toast-message-error {
+    background: #D14EAB !important;
+}
+
+.p-toast {
+    width: 400px;
+    border-radius: 10px;
+    border: 0;
+}
+
 /* ==================== RESPONSIVE ==================== */
 
 @media (max-width: 768px) {

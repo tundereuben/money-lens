@@ -3,12 +3,13 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Category } from '../models/category.model';
 import { Expense } from '../models/expense.model';
+import { environment } from '../../../environments/environment';
 
 @Service()
 export class Transaction {
 
     private http = inject(HttpClient);
-    private apiUrl = 'http://localhost:8000';
+    private apiUrl = environment.apiUrl;
 
     getCategories(): Observable<Category[]> {
         return this.http.get<Category[]>(`${this.apiUrl}/categories`);

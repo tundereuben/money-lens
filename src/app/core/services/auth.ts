@@ -2,13 +2,14 @@ import { computed, inject, Service, signal, PLATFORM_ID } from '@angular/core';
 import { User } from '../models/user.model';
 import { HttpClient } from '@angular/common/http';
 import { isPlatformBrowser } from '@angular/common';
+import { environment } from '../../../environments/environment';
 
 @Service()
 export class Auth {
   private http = inject(HttpClient);
   private platformId = inject(PLATFORM_ID);
   private isBrowser = isPlatformBrowser(this.platformId);
-  private apiUrl = 'http://localhost:8000'; //environment.apiUrl;
+  private apiUrl = environment.apiUrl;
 
   token = signal<string | null>(null);
   currentUser = signal<User | null>(null);
