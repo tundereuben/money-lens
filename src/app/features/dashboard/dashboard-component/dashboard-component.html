@@ -63,7 +63,6 @@
             <a routerLink="/transactions" class="view-more">View More</a>
           </div>
           <div class="dashboard-card-body">
-
             @for(category of categories(); track category.id) {
             <div class="category-item">
               <div class="category-info">
@@ -74,11 +73,16 @@
                 <div class="category-progress">
                   <div class="progress">
                     <div class="progress-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0"
-                      aria-valuemax="100"></div>
+                      aria-valuemax="100" [style]="'width: ' + getPercentSpending(category) + '%'"></div>
                   </div>
                 </div>
               </div>
               <div class="category-amount">₦{{ category.total_amount | number:'1.2-2' }}</div>
+            </div>
+            }
+            @if (categories().length === 0) {
+            <div class="alert alert-light text-center" role="alert">
+              No categories found. Add a category to see it here.
             </div>
             }
           </div>
@@ -103,6 +107,11 @@
                 <div class="transaction-date">{{ expense.date | date: 'fullDate' }}</div>
               </div>
               <div class="transaction-amount">-₦{{ expense.amount | number:'1.2-2' }}</div>
+            </div>
+            }
+            @if (expenses().length === 0) {
+            <div class="alert alert-light text-center" role="alert">
+              No expenses found. Add an expense to see it here.
             </div>
             }
           </div>

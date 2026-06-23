@@ -30,6 +30,10 @@ export class DashboardComponent implements OnInit {
     return CATEGORY_ICON_MAP[name] || 'fa-solid fa-circle-question';
   }
 
+  getPercentSpending(category: any): number {
+    return (category.total_amount / this.totalExpenses()) * 100;
+  }
+
   ngOnInit(): void {
     this.getExpensesSummary();
     this.getExpenses();

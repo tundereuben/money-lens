@@ -41,6 +41,7 @@ export class AddExpense implements OnInit {
 
   addExpenseForm!: FormGroup;
   expense_id: number | undefined = undefined;
+  now = new Date();
 
   constructor(
     private fb: FormBuilder,
@@ -93,15 +94,20 @@ export class AddExpense implements OnInit {
 
 
   createAddExpenseForm() {
+    const isoDate = this.now.toISOString().split('T');
+    const date = isoDate[0];
+    const time = isoDate[1].split('.')[0];
+    console.log('date and time >>>', date, time, this.now, isoDate);
+
     this.addExpenseForm = this.fb.group({
       description: ['', Validators.required],
       amount: ['', Validators.required],
       category_id: ['', Validators.required],
-      date: ['', Validators.required],
+      date: [date, Validators.required],
       payment_method_id: [''],
       notes: [''],
       account_id: [''],
-      time: [''],
+      time: [time, Validators.required],
     });
   }
 
