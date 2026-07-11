@@ -11,15 +11,15 @@
           <div class="budget-progress-info">
             <div class="info-left">
               <div class="info-label">Spent</div>
-              <div class="info-value">₦2,450.50</div>
+              <div class="info-value">₦{{ budgetUsed() | number: '1.2-2'}}</div>
             </div>
             <div class="info-center">
               <div class="info-label">Total Budget</div>
-              <div class="info-value">₦4,000.00</div>
+              <div class="info-value">₦{{ totalBudget() | number: '1.2-2'}}</div>
             </div>
             <div class="info-right">
               <div class="info-label">Remaining</div>
-              <div class="info-value success">₦1,549.50</div>
+              <div class="info-value success">₦{{ totalSavings() | number: '1.2-2'}}</div>
             </div>
           </div>
         </div>
@@ -28,15 +28,15 @@
         <div class="budget-summary">
           <div class="summary-stat">
             <span class="label">Budget Used</span>
-            <span class="value">62%</span>
+            <span class="value">{{ percentBudgetUsed() | number: '1.0-0'}}%</span>
           </div>
           <div class="summary-stat">
             <span class="label">Days Left</span>
-            <span class="value">6 days</span>
+            <span class="value">{{ remainingDays() }} day(s)</span>
           </div>
           <div class="summary-stat">
             <span class="label">Daily Average</span>
-            <span class="value">₦408.42</span>
+            <span class="value">₦{{ dailyAverage() | number: '1.2-2'}}</span>
           </div>
         </div>
       </div>
@@ -48,55 +48,47 @@
 
   <div class="row">
     @for (category of categories(); track category.id) {
-      <div class="col-lg-6">
-        <div class="budget-card">
-          <div class="budget-card-header">
-            <div class="budget-category-name">
-              <i class="fas fa-utensils"></i> {{ category.category_name | titlecase }}
+    <div class="col-lg-6">
+      <div class="budget-card">
+        <div class="budget-card-header">
+          <div class="budget-category-name">
+            <i class="fas fa-utensils"></i> {{ category.category_name | titlecase }}
+          </div>
+          <div class="budget-actions">
+            <a href="#" class="budget-action-btn"><i class="fas fa-edit"></i></a>
+            <a href="#" class="budget-action-btn"><i class="fas fa-trash"></i></a>
+          </div>
+        </div>
+        <div class="budget-card-body">
+          <div class="budget-progress-info">
+            <div class="info-left">
+              <div class="info-label">Spent</div>
+              <div class="info-value">₦{{ category.total_amount | number: '1.2-2' }}</div>
             </div>
-            <div class="budget-actions">
-              <a href="#" class="budget-action-btn"><i class="fas fa-edit"></i></a>
-              <a href="#" class="budget-action-btn"><i class="fas fa-trash"></i></a>
+            <div class="info-right">
+              <div class="info-label">Limit</div>
+              <div class="info-value">₦{{ category.budget | number: '1.2-2' }}</div>
             </div>
           </div>
-          <div class="budget-card-body">
-            <div class="budget-progress-info">
-              <div class="info-left">
-                <div class="info-label">Spent</div>
-                <div class="info-value">₦{{ category.total_amount | number: '1.2-2' }}</div>
-              </div>
-              <div class="info-right">
-                <div class="info-label">Limit</div>
-                <div class="info-value">₦{{ category.budget | number: '1.2-2' }}</div>
-              </div>
+          @if (category?.total_amount && category.budget) {
+          <div class="category-progress">
+            <div class="progress">
+              <div class="progress-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"
+                [style.width.%]="(category?.total_amount / category?.budget) * 100"></div>
             </div>
+          </div>
+          }
+          <div class="budget-bottom">
             @if (category?.total_amount && category.budget) {
-              <div class="category-progress">
-                <div class="progress">
-                  <div
-                    class="progress-bar"
-                    role="progressbar"
-                    aria-valuenow="35"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    [style.width.%]="(category?.total_amount / category?.budget) * 100"
-                  ></div>
-                </div>
-              </div>
+            <span class="remaining">₦{{ category.budget - category.total_amount | number: '1.2-2' }} remaining</span>
+            <span class="percentage">
+              {{ (category?.total_amount / category?.budget) * 100 | number: '1.0-0' }}%
+            </span>
             }
-            <div class="budget-bottom">
-              @if (category?.total_amount && category.budget) {
-                <span class="remaining"
-                  >₦{{ category.budget - category.total_amount | number: '1.2-2' }} remaining</span
-                >
-                <span class="percentage">
-                  {{ (category?.total_amount / category?.budget) * 100 | number: '1.0-0' }}%
-                </span>
-              }
-            </div>
           </div>
         </div>
       </div>
+    </div>
     }
   </div>
 

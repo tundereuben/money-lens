@@ -5,6 +5,8 @@ import { Transaction } from '../../../core/services/transaction';
 import { DatePipe, DecimalPipe, TitleCasePipe } from '@angular/common';
 import { Expense } from '../../../core/models/expense.model';
 import { CATEGORY_ICON_MAP } from '../../../shared/constants/category-icons';
+import { Category } from '../../../core/models/category.model';
+import { BudgetService } from '../../../core/services/budget';
 
 @Component({
   selector: 'app-dashboard-component',
@@ -17,12 +19,13 @@ export class DashboardComponent implements OnInit {
   private router = inject(Router);
   authService = inject(Auth);
   transactionService = inject(Transaction);
+  budgetService = inject(BudgetService);
 
   totalExpenses = signal(0);
   budgetUsed = signal(0);
   totalSavings = signal(0);
   balance = signal(0);
-  categories = signal<any[]>([]);
+  categories = signal<Category[]>([]);
   expenses = signal<Expense[]>([]);
 
   getCategoryIcon(name: string): string {
@@ -65,19 +68,10 @@ export class DashboardComponent implements OnInit {
   }
 
   computeBudgetUsed(): number {
-    let totalBudgetUsed = 0;
-    let totalBudget = 0;
-    const categories = this.categories();
-    for (const category of categories) {
-      if (category.total_amount) {
-        totalBudgetUsed += category.total_amount;
-      }
-      if (category.budget) {
-        totalBudget += category.budget;
-      }
-    }
-    this.totalSavings.set(totalBudget - totalBudgetUsed);
-    this.balance.set(totalBudget - totalBudgetUsed);
-    return (totalBudgetUsed / totalBudget) * 100;
+    const budgets = this.budgetService.computeBudgetUsed(this.categories());
+    this.budgetUsed.set(budgets.totalBudgetUsed);
+    this.totalSavings.set(budgets.totalSavings);
+    this.balance.set(budgets.balance);
+    return (budgets.totalBudgetUsed / budgets.totalBudget) * 100;
   }
 }
