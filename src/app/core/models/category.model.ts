@@ -1,5 +1,7 @@
 export interface Category {
-    id: number;
-    name: string;
-    icon: string;
+  id: number;
+  category_name: string;
+  icon: string;
+  budget?: number;
+  total_amount?: number;
 }

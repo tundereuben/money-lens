@@ -140,24 +140,30 @@
       <div class="date-group">
         <!-- <h6 class="date-label">Last Week</h6> -->
 
-        @for(transaction of transactions(); track transaction.id) {
-        <div class="transaction-row">
-          <div class="transaction-left">
-            <div class="transaction-icon shopping">
-              <i class="fas fa-shopping-cart"></i>
+        @for (transaction of transactions(); track transaction.id) {
+          <div class="transaction-row">
+            <div class="transaction-left">
+              <div class="transaction-icon shopping">
+                <i class="fas fa-shopping-cart"></i>
+              </div>
+              <div class="transaction-info">
+                <div class="transaction-title">{{ transaction.description }}</div>
+                <div class="transaction-time">{{ transaction.date }}</div>
+              </div>
             </div>
-            <div class="transaction-info">
-              <div class="transaction-title">{{ transaction.description }}</div>
-              <div class="transaction-time">{{ transaction.date }}</div>
+            <div class="transaction-category">
+              {{ transaction.category?.category_name | titlecase }}
+            </div>
+            <div class="transaction-amount">{{ transaction.amount }}</div>
+            <div class="transaction-actions">
+              <a class="action-btn" (click)="editExpense(transaction)"
+                ><i class="fas fa-edit"></i
+              ></a>
+              <a class="action-btn" (click)="deleteExpense(transaction?.id)"
+                ><i class="fas fa-trash"></i
+              ></a>
             </div>
           </div>
-          <div class="transaction-category">{{ transaction.category?.name | titlecase }}</div>
-          <div class="transaction-amount">{{ transaction.amount }}</div>
-          <div class="transaction-actions">
-            <a class="action-btn" (click)="editExpense(transaction)"><i class="fas fa-edit"></i></a>
-            <a class="action-btn" (click)="deleteExpense(transaction?.id)"><i class="fas fa-trash"></i></a>
-          </div>
-        </div>
         }
 
         <!-- <div class="transaction-row">

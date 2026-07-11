@@ -6,7 +6,6 @@ import { DatePipe, DecimalPipe, TitleCasePipe } from '@angular/common';
 import { Expense } from '../../../core/models/expense.model';
 import { CATEGORY_ICON_MAP } from '../../../shared/constants/category-icons';
 
-
 @Component({
   selector: 'app-dashboard-component',
   standalone: true,
@@ -45,7 +44,7 @@ export class DashboardComponent implements OnInit {
         console.log('expenses summary success ', response);
         this.totalExpenses.set(response.total_amount);
         this.categories.set(response.categories);
-
+        this.budgetUsed.set(this.computeBudgetUsed());
       },
       error: (error: any) => {
         console.error('expenses summary failed', error);
@@ -65,4 +64,20 @@ export class DashboardComponent implements OnInit {
     });
   }
 
+  computeBudgetUsed(): number {
+    let totalBudgetUsed = 0;
+    let totalBudget = 0;
+    const categories = this.categories();
+    for (const category of categories) {
+      if (category.total_amount) {
+        totalBudgetUsed += category.total_amount;
+      }
+      if (category.budget) {
+        totalBudget += category.budget;
+      }
+    }
+    this.totalSavings.set(totalBudget - totalBudgetUsed);
+    this.balance.set(totalBudget - totalBudgetUsed);
+    return (totalBudgetUsed / totalBudget) * 100;
+  }
 }

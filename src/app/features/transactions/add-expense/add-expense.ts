@@ -1,6 +1,12 @@
 import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { Transaction } from '../../../core/services/transaction';
 import { Category } from '../../../core/models/category.model';
 import { Expense } from '../../../core/models/expense.model';
@@ -29,11 +35,11 @@ export class AddExpense implements OnInit {
     notes: '',
     account_id: 0,
     time: '',
-  }
+  };
 
   selectedCategory = signal<Category>({
     id: 0,
-    name: '',
+    category_name: '',
     icon: '',
   });
 
@@ -45,8 +51,8 @@ export class AddExpense implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private route: ActivatedRoute
-  ) { }
+    private route: ActivatedRoute,
+  ) {}
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -64,7 +70,7 @@ export class AddExpense implements OnInit {
         this.addExpenseForm.patchValue(response);
         this.selectedCategory.set({
           id: response.category_id,
-          name: response.category?.name || '',
+          category_name: response.category?.category_name || '',
           icon: response.category?.icon || '',
         });
       },
@@ -74,14 +80,13 @@ export class AddExpense implements OnInit {
     });
   }
 
-
   fetchCategories() {
     this.transactionService.getCategories().subscribe({
       next: (response: Category[]) => {
         const categoriesWithIcons = response.map((category: Category) => {
           return {
             ...category,
-            icon: CATEGORY_ICON_MAP[category.name]
+            icon: CATEGORY_ICON_MAP[category.category_name],
           };
         });
         this.categories.set(categoriesWithIcons);
@@ -91,7 +96,6 @@ export class AddExpense implements OnInit {
       },
     });
   }
-
 
   createAddExpenseForm() {
     const isoDate = this.now.toISOString().split('T');
@@ -112,16 +116,14 @@ export class AddExpense implements OnInit {
   }
 
   saveExpense() {
-    this.addExpensePayload = { ...this.addExpenseForm.value }
+    this.addExpensePayload = { ...this.addExpenseForm.value };
     this.addExpensePayload.category_id = this.selectedCategory().id;
 
     if (!this.expense_id) {
-      this.addExpense()
+      this.addExpense();
     } else {
       this.updateExpense();
     }
-
-
   }
 
   addExpense() {
@@ -141,7 +143,7 @@ export class AddExpense implements OnInit {
 
         this.selectedCategory.set({
           id: 0,
-          name: '',
+          category_name: '',
           icon: '',
         });
 
@@ -161,7 +163,7 @@ export class AddExpense implements OnInit {
       amount: this.addExpensePayload.amount,
       description: this.addExpensePayload.description,
       category_id: this.addExpensePayload.category_id,
-    }
+    };
     this.transactionService.editExpense(this.expense_id, updatePayload).subscribe({
       next: (response: any) => {
         console.log('update expense success ', response);
@@ -178,7 +180,7 @@ export class AddExpense implements OnInit {
 
         this.selectedCategory.set({
           id: 0,
-          name: '',
+          category_name: '',
           icon: '',
         });
 
@@ -201,7 +203,7 @@ export class AddExpense implements OnInit {
     this.addExpenseForm.reset();
     this.selectedCategory.set({
       id: 0,
-      name: '',
+      category_name: '',
       icon: '',
     });
   }
