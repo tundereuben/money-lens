@@ -83,13 +83,13 @@ export class AddExpense implements OnInit {
   fetchCategories() {
     this.transactionService.getCategories().subscribe({
       next: (response: Category[]) => {
-        const categoriesWithIcons = response.map((category: Category) => {
-          return {
-            ...category,
-            icon: CATEGORY_ICON_MAP[category.category_name],
-          };
-        });
-        this.categories.set(categoriesWithIcons);
+        // const categoriesWithIcons = response.map((category: Category) => {
+        //   return {
+        //     ...category,
+        //     icon: CATEGORY_ICON_MAP[category.category_name],
+        //   };
+        // });
+        this.categories.set(response);
       },
       error: (error: any) => {
         console.error('categories failed', error);

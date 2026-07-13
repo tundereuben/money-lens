@@ -23,8 +23,8 @@
                   class="category-btn"
                   [ngClass]="{ active: selectedCategory()?.id === category.id }"
                 >
-                  <i class="{{ category.icon }}"></i>
-                  <span>{{ category.category_name | titlecase }}</span>
+                  <i [class]="category.icon"></i>
+                  <span>{{ category.name | titlecase }}</span>
                 </button>
               }
             </div>

@@ -8,6 +8,16 @@
 
 <!-- Filters and Search -->
 <div class="container mt-5">
+  <div class="transactions-header">
+    <h5>Transaction History</h5>
+    <div class="transaction-stats">
+      <span
+        >Total Expenses: <strong>₦{{ totalExpenses() | number: '1.2-2' }}</strong></span
+      >
+      <!-- <span class="ms-3">Total Income: <strong>₦3,500.00</strong></span> -->
+    </div>
+  </div>
+
   <div class="filters-section">
     <div class="row g-3 mb-4">
       <div class="col-md-3">
@@ -44,117 +54,46 @@
   </div>
 
   <!-- Transactions Table -->
-  <div class="transactions-card">
-    <div class="transactions-header">
-      <h5>Transaction History</h5>
-      <div class="transaction-stats">
-        <span>Total Expenses: <strong>₦2,450.50</strong></span>
-        <span class="ms-3">Total Income: <strong>₦3,500.00</strong></span>
-      </div>
-    </div>
+  <div class="transactions-card mt-5">
+    <p-table
+      [value]="transactions()"
+      [paginator]="true"
+      [rows]="10"
+      responsiveLayout="scroll"
+      styleClass="transactions-table p-datatable-striped p-datatable-gridlines"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th scope="col">Transaction</th>
+          <!-- <th scope="col">Category</th> -->
+          <th scope="col">Date</th>
+          <th scope="col">Notes</th>
+          <th scope="col">Amount (₦)</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </ng-template>
 
-    <div class="transactions-list">
-      <!-- Date Group -->
-      <!-- <div class="date-group">
-        <h6 class="date-label">Today</h6>
-
-        <div class="transaction-row">
-          <div class="transaction-left">
-            <div class="transaction-icon food">
-              <i class="fas fa-utensils"></i>
-            </div>
+      <ng-template pTemplate="body" let-transaction>
+        <tr>
+          <td>
             <div class="transaction-info">
-              <div class="transaction-title">Lunch at Cafe</div>
-              <div class="transaction-time">12:30 PM</div>
-            </div>
-          </div>
-          <div class="transaction-category">Food & Dining</div>
-          <div class="transaction-amount">-₦24.50</div>
-          <div class="transaction-actions">
-            <a href="#" class="action-btn"><i class="fas fa-edit"></i></a>
-            <a href="#" class="action-btn"><i class="fas fa-trash"></i></a>
-          </div>
-        </div>
-
-        <div class="transaction-row">
-          <div class="transaction-left">
-            <div class="transaction-icon coffee">
-              <i class="fas fa-coffee"></i>
-            </div>
-            <div class="transaction-info">
-              <div class="transaction-title">Coffee Shop</div>
-              <div class="transaction-time">9:15 AM</div>
-            </div>
-          </div>
-          <div class="transaction-category">Food & Dining</div>
-          <div class="transaction-amount">-₦6.50</div>
-          <div class="transaction-actions">
-            <a href="#" class="action-btn"><i class="fas fa-edit"></i></a>
-            <a href="#" class="action-btn"><i class="fas fa-trash"></i></a>
-          </div>
-        </div>
-      </div> -->
-
-      <!-- Yesterday Group -->
-      <!-- <div class="date-group">
-        <h6 class="date-label">Yesterday</h6>
-
-        <div class="transaction-row">
-          <div class="transaction-left">
-            <div class="transaction-icon transport">
-              <i class="fas fa-gas-pump"></i>
-            </div>
-            <div class="transaction-info">
-              <div class="transaction-title">Gas Station</div>
-              <div class="transaction-time">5:15 PM</div>
-            </div>
-          </div>
-          <div class="transaction-category">Transportation</div>
-          <div class="transaction-amount">-₦45.00</div>
-          <div class="transaction-actions">
-            <a href="#" class="action-btn"><i class="fas fa-edit"></i></a>
-            <a href="#" class="action-btn"><i class="fas fa-trash"></i></a>
-          </div>
-        </div>
-
-        <div class="transaction-row">
-          <div class="transaction-left">
-            <div class="transaction-icon shopping">
-              <i class="fas fa-shopping-bag"></i>
-            </div>
-            <div class="transaction-info">
-              <div class="transaction-title">Grocery Store</div>
-              <div class="transaction-time">3:45 PM</div>
-            </div>
-          </div>
-          <div class="transaction-category">Shopping</div>
-          <div class="transaction-amount">-₦78.32</div>
-          <div class="transaction-actions">
-            <a href="#" class="action-btn"><i class="fas fa-edit"></i></a>
-            <a href="#" class="action-btn"><i class="fas fa-trash"></i></a>
-          </div>
-        </div>
-      </div> -->
-
-      <!-- Last Week Group -->
-      <div class="date-group">
-        <!-- <h6 class="date-label">Last Week</h6> -->
-
-        @for (transaction of transactions(); track transaction.id) {
-          <div class="transaction-row">
-            <div class="transaction-left">
-              <div class="transaction-icon shopping">
-                <i class="fas fa-shopping-cart"></i>
-              </div>
-              <div class="transaction-info">
-                <div class="transaction-title">{{ transaction.description }}</div>
-                <div class="transaction-time">{{ transaction.date }}</div>
+              <div class="transaction-title">
+                <span class="category-name"
+                  ><i [class]="getCategoryIcon(transaction.category?.name)"></i>
+                  {{ transaction.description }}</span
+                >
               </div>
             </div>
-            <div class="transaction-category">
-              {{ transaction.category?.category_name | titlecase }}
-            </div>
-            <div class="transaction-amount">{{ transaction.amount }}</div>
+          </td>
+          <!-- <td>
+            <span class="category-name"
+              ><i [class]="getCategoryIcon(transaction.category?.name)"></i></span
+            >{{ transaction.category?.name | titlecase }}
+          </td> -->
+          <td>{{ transaction.date || transaction.time | date: 'EEE, MMM d, y' }}</td>
+          <td>{{ transaction.notes || 'No notes' }}</td>
+          <td>{{ transaction.amount | number: '1.2-2' }}</td>
+          <td>
             <div class="transaction-actions">
               <a class="action-btn" (click)="editExpense(transaction)"
                 ><i class="fas fa-edit"></i
@@ -163,76 +102,19 @@
                 ><i class="fas fa-trash"></i
               ></a>
             </div>
-          </div>
-        }
+          </td>
+        </tr>
+      </ng-template>
 
-        <!-- <div class="transaction-row">
-          <div class="transaction-left">
-            <div class="transaction-icon entertainment">
-              <i class="fas fa-film"></i>
-            </div>
-            <div class="transaction-info">
-              <div class="transaction-title">Movie Tickets</div>
-              <div class="transaction-time">May 22</div>
-            </div>
-          </div>
-          <div class="transaction-category">Entertainment</div>
-          <div class="transaction-amount">-₦30.00</div>
-          <div class="transaction-actions">
-            <a href="#" class="action-btn"><i class="fas fa-edit"></i></a>
-            <a href="#" class="action-btn"><i class="fas fa-trash"></i></a>
-          </div>
-        </div> -->
-
-        <!-- <div class="transaction-row">
-          <div class="transaction-left">
-            <div class="transaction-icon health">
-              <i class="fas fa-pills"></i>
-            </div>
-            <div class="transaction-info">
-              <div class="transaction-title">Pharmacy</div>
-              <div class="transaction-time">May 20</div>
-            </div>
-          </div>
-          <div class="transaction-category">Health</div>
-          <div class="transaction-amount">-₦42.75</div>
-          <div class="transaction-actions">
-            <a href="#" class="action-btn"><i class="fas fa-edit"></i></a>
-            <a href="#" class="action-btn"><i class="fas fa-trash"></i></a>
-          </div>
-        </div> -->
-
-        <!-- <div class="transaction-row income">
-          <div class="transaction-left">
-            <div class="transaction-icon salary">
-              <i class="fas fa-dollar-sign"></i>
-            </div>
-            <div class="transaction-info">
-              <div class="transaction-title">Salary Deposit</div>
-              <div class="transaction-time">May 18</div>
-            </div>
-          </div>
-          <div class="transaction-category">Income</div>
-          <div class="transaction-amount income-amount">+₦3,500.00</div>
-          <div class="transaction-actions">
-            <a href="#" class="action-btn"><i class="fas fa-edit"></i></a>
-            <a href="#" class="action-btn"><i class="fas fa-trash"></i></a>
-          </div>
-        </div> -->
-      </div>
-    </div>
-
-    <!-- Pagination -->
-    <nav aria-label="Page navigation" class="mt-4">
-      <ul class="pagination justify-content-center">
-        <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
-        <li class="page-item active"><a class="page-link" href="#">1</a></li>
-        <li class="page-item"><a class="page-link" href="#">2</a></li>
-        <li class="page-item"><a class="page-link" href="#">3</a></li>
-        <li class="page-item"><a class="page-link" href="#">Next</a></li>
-      </ul>
-    </nav>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="6" class="text-center py-4">No transactions found.</td>
+        </tr>
+      </ng-template>
+    </p-table>
   </div>
 </div>
+
+<!-- ================= -->
 
 <div class="pb-5"></div>

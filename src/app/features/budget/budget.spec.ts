@@ -19,4 +19,11 @@ describe('Budget', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should compute the remaining days in the month correctly', () => {
+    const today = new Date();
+    const lastDay = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+    const expected = lastDay - today.getDate();
+    expect(component.getRemainingDaysInMonth()).toBe(expected);
+  });
 });

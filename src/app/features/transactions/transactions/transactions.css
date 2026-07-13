@@ -1,0 +1,53 @@
+:host ::ng-deep .transactions-table {
+  background: var(--card-bg);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+:host ::ng-deep .transactions-table .p-datatable-table-container,
+:host ::ng-deep .transactions-table table,
+:host ::ng-deep .transactions-table .p-datatable-thead > tr > th,
+:host ::ng-deep .transactions-table .p-datatable-tbody > tr > td,
+:host ::ng-deep .transactions-table .p-datatable-paginator-bottom,
+:host ::ng-deep .transactions-table .p-paginator {
+  background: #ffffff;
+}
+
+:host ::ng-deep .transactions-table .p-datatable-thead > tr > th {
+  color: #0f172a;
+  border-color: #e2e8f0;
+  font-weight: 700;
+}
+
+:host ::ng-deep .transactions-table .p-datatable-tbody > tr > td {
+  color: #334155;
+  border-color: #e2e8f0;
+}
+
+:host ::ng-deep .transactions-table .p-datatable-tbody > tr {
+  background: #ffffff;
+}
+
+:host ::ng-deep .transactions-table .p-datatable-tbody > tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+:host ::ng-deep .transactions-table .p-paginator {
+  border-top: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+:host ::ng-deep .transactions-table .p-paginator .p-paginator-page,
+:host ::ng-deep .transactions-table .p-paginator .p-paginator-next,
+:host ::ng-deep .transactions-table .p-paginator .p-paginator-prev,
+:host ::ng-deep .transactions-table .p-paginator .p-paginator-first,
+:host ::ng-deep .transactions-table .p-paginator .p-paginator-last,
+:host ::ng-deep .transactions-table .p-paginator .p-paginator-rpp-dropdown {
+  color: #475569;
+}
+
+:host ::ng-deep .transactions-table .p-paginator .p-paginator-page.p-paginator-page-selected {
+  background: #eef2ff;
+  color: var(--primary);
+}
