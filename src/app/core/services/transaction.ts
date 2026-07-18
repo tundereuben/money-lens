@@ -39,5 +39,9 @@ export class Transaction {
         return this.http.get(`${this.apiUrl}/expenses/summary`);
     }
 
+    processVoiceInput(formData: FormData) {
+        return this.http.post(`${this.apiUrl}/ai/voice`, formData);
+    }
+
 
 }

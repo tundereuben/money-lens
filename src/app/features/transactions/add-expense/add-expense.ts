@@ -13,11 +13,12 @@ import { Expense } from '../../../core/models/expense.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CATEGORY_ICON_MAP } from '../../../shared/constants/category-icons';
 import { Alert } from '../../../core/services/alert';
+import { VoiceInput } from "../../../shared/components/voice-input/voice-input";
 
 @Component({
   selector: 'app-add-expense',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, VoiceInput],
   templateUrl: './add-expense.html',
   styleUrl: './add-expense.css',
 })
@@ -52,7 +53,7 @@ export class AddExpense implements OnInit {
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -205,6 +206,26 @@ export class AddExpense implements OnInit {
       id: 0,
       category_name: '',
       icon: '',
+    });
+  }
+
+  onVoiceResponse(expense: Expense[]) {
+    const singleExpense = expense[0];
+    this.addExpenseForm.patchValue({
+      description: singleExpense.description,
+      amount: singleExpense.amount,
+      category_id: singleExpense.category_id,
+      // date: expense.date,
+      payment_method_id: singleExpense.payment_method_id,
+      notes: singleExpense.notes,
+      account_id: singleExpense.account_id,
+      // time: expense.time,
+    });
+
+    this.selectedCategory.set({
+      id: singleExpense.category_id,
+      category_name: singleExpense.category?.category_name || '',
+      icon: singleExpense.category?.icon || '',
     });
   }
 }

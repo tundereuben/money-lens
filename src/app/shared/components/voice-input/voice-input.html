@@ -1,0 +1,15 @@
+<div class="voice-prompt-container">
+    <h3>Voice Prompt</h3>
+
+    <div class="controls">
+        @if (!isRecording() && !isUploading()) {
+        <button (click)="startRecording()" class="btn record">🎙️ Start Recording</button>
+        } @if (isRecording()) {
+        <button (click)="stopRecording()" class="btn stop">⏹️ Stop & Send</button>
+        } @if (isUploading()) {
+        <button class="btn loading" disabled>⏳ Uploading...</button>
+        }
+    </div>
+
+    <p class="status-text">{{ statusMessage() }}</p>
+</div>

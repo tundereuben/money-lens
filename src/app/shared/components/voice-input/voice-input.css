@@ -1,0 +1,41 @@
+.voice-prompt-container {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    width: 300px;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+.controls {
+    margin: 15px 0;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+}
+
+.record {
+    background-color: #28a745;
+    color: white;
+}
+
+.stop {
+    background-color: #dc3545;
+    color: white;
+}
+
+.loading {
+    background-color: #6c757d;
+    color: white;
+    cursor: not-allowed;
+}
+
+.status-text {
+    font-size: 14px;
+    color: #555;
+}
