@@ -11,57 +11,50 @@
   <div class="transactions-header">
     <h5>Transaction History</h5>
     <div class="transaction-stats">
-      <span
-        >Total Expenses: <strong>₦{{ totalExpenses() | number: '1.2-2' }}</strong></span
-      >
+      <span>Total Expenses: <strong>₦{{ totalExpenses() | number: '1.2-2' }}</strong></span>
       <!-- <span class="ms-3">Total Income: <strong>₦3,500.00</strong></span> -->
     </div>
   </div>
 
-  <div class="filters-section">
-    <div class="row g-3 mb-4">
-      <div class="col-md-3">
-        <input type="text" class="form-control" placeholder="Search transactions..." />
-      </div>
-      <div class="col-md-3">
-        <select class="form-select">
-          <option selected>All Categories</option>
-          <option>Food & Dining</option>
-          <option>Transportation</option>
-          <option>Shopping</option>
-          <option>Entertainment</option>
-          <option>Utilities</option>
-          <option>Health</option>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <select class="form-select">
-          <option selected>All Dates</option>
-          <option>Today</option>
-          <option>This Week</option>
-          <option>This Month</option>
-          <option>This Year</option>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <select class="form-select">
-          <option selected>All Types</option>
-          <option>Expenses</option>
-          <option>Income</option>
-        </select>
+  <form [formGroup]="filterForm">
+    <div class="filters-section">
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Search transactions..." formControlName="search" />
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" formControlName="category">
+            <option value="">All Categories</option>
+            <option *ngFor="let category of categories()" [value]="category.id">
+              {{ category.name| titlecase}}
+            </option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" formControlName="date">
+            <option value="" selected>All Dates</option>
+            <option value="today">Today</option>
+            <option value="this_week">This Week</option>
+            <option value="this_month">This Month</option>
+            <option value="this_year">This Year</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <!-- <div class="col-md-3">
+          <select class="form-select" formControlName="type">
+            <option selected>All Types</option>
+            <option>Expenses</option>
+            <option>Income</option>
+          </select>
+        </div> -->
       </div>
     </div>
-  </div>
+  </form>
 
   <!-- Transactions Table -->
   <div class="transactions-card mt-5">
-    <p-table
-      [value]="transactions()"
-      [paginator]="true"
-      [rows]="10"
-      responsiveLayout="scroll"
-      styleClass="transactions-table p-datatable-striped p-datatable-gridlines"
-    >
+    <p-table [value]="transactions()" [paginator]="true" [rows]="10" responsiveLayout="scroll"
+      styleClass="transactions-table p-datatable-striped p-datatable-gridlines">
       <ng-template pTemplate="header">
         <tr>
           <th scope="col">Transaction</th>
@@ -78,10 +71,8 @@
           <td>
             <div class="transaction-info">
               <div class="transaction-title">
-                <span class="category-name"
-                  ><i [class]="getCategoryIcon(transaction.category?.name)"></i>
-                  {{ transaction.description }}</span
-                >
+                <span class="category-name"><i [class]="getCategoryIcon(transaction.category?.name)"></i>
+                  {{ transaction.description }}</span>
               </div>
             </div>
           </td>
@@ -95,12 +86,8 @@
           <td>{{ transaction.amount | number: '1.2-2' }}</td>
           <td>
             <div class="transaction-actions">
-              <a class="action-btn" (click)="editExpense(transaction)"
-                ><i class="fas fa-edit"></i
-              ></a>
-              <a class="action-btn" (click)="deleteExpense(transaction?.id)"
-                ><i class="fas fa-trash"></i
-              ></a>
+              <a class="action-btn" (click)="editExpense(transaction)"><i class="fas fa-edit"></i></a>
+              <a class="action-btn" (click)="deleteExpense(transaction?.id)"><i class="fas fa-trash"></i></a>
             </div>
           </td>
         </tr>

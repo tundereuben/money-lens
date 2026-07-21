@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Category } from '../models/category.model';
 import { Expense } from '../models/expense.model';
@@ -43,5 +43,28 @@ export class Transaction {
         return this.http.post(`${this.apiUrl}/ai/voice`, formData);
     }
 
+    searchTransactions(search: string = '', category_id: string = '', start_date: string = '', end_date: string = '') {
+        const params = this.buildParams({
+            search,
+            category_id,
+            start_date,
+            end_date
+        });
+
+        return this.http.get(`${this.apiUrl}/expenses`, { params });
+    }
+
+
+    private buildParams(values: Record<string, any>): HttpParams {
+        let params = new HttpParams();
+
+        Object.entries(values).forEach(([key, value]) => {
+            if (value !== null && value !== undefined && value !== '') {
+                params = params.set(key, String(value));
+            }
+        });
+
+        return params;
+    }
 
 }
