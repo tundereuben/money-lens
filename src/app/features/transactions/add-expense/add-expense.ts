@@ -13,7 +13,7 @@ import { Expense } from '../../../core/models/expense.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CATEGORY_ICON_MAP } from '../../../shared/constants/category-icons';
 import { Alert } from '../../../core/services/alert';
-import { VoiceInput } from "../../../shared/components/voice-input/voice-input";
+import { VoiceInput } from '../../../shared/components/voice-input/voice-input';
 
 @Component({
   selector: 'app-add-expense',
@@ -31,7 +31,7 @@ export class AddExpense implements OnInit {
     description: '',
     amount: 0,
     category_id: 0,
-    date: '',
+    date: new Date(),
     payment_method_id: 0,
     notes: '',
     account_id: 0,
@@ -87,7 +87,8 @@ export class AddExpense implements OnInit {
         // const categoriesWithIcons = response.map((category: Category) => {
         //   return {
         //     ...category,
-        //     icon: CATEGORY_ICON_MAP[category.category_name],
+        //     name: category.name || category.category_name,
+        //     icon: CATEGORY_ICON_MAP[category.category_name.toLowerCase()] || 'fa-solid fa-circle-question',
         //   };
         // });
         this.categories.set(response);
@@ -135,7 +136,7 @@ export class AddExpense implements OnInit {
           description: '',
           amount: 0,
           category_id: 0,
-          date: '',
+          date: new Date(),
           payment_method_id: 0,
           notes: '',
           account_id: 0,
@@ -172,7 +173,7 @@ export class AddExpense implements OnInit {
           description: '',
           amount: 0,
           category_id: 0,
-          date: '',
+          date: new Date(),
           payment_method_id: 0,
           notes: '',
           account_id: 0,

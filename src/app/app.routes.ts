@@ -10,6 +10,7 @@ import { Transactions } from './features/transactions/transactions/transactions'
 import { authGuard } from './core/guards/auth-guard';
 import { Budget } from './features/budget/budget';
 import { guestGuard } from './core/guards/guest-guard';
+import { AddBulkExpense } from './features/transactions/add-bulk-expense/add-bulk-expense';
 
 export const routes: Routes = [
   // Redirect empty path to login by default
@@ -40,14 +41,19 @@ export const routes: Routes = [
     component: DashboardComponent,
     canActivate: [authGuard],
   },
+  // {
+  //   path: 'add-expense',
+  //   component: AddExpense,
+  //   canActivate: [authGuard],
+  // },
   {
-    path: 'add-expense',
+    path: 'edit-expense/:id',
     component: AddExpense,
     canActivate: [authGuard],
   },
   {
-    path: 'edit-expense/:id',
-    component: AddExpense,
+    path: 'add-expense',
+    component: AddBulkExpense,
     canActivate: [authGuard],
   },
   {

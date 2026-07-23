@@ -6,7 +6,7 @@ export interface Expense {
     description: string;
     amount: number;
     category_id: number;
-    date?: string;
+    date?: Date | string;
     notes?: string;
     payment_method_id?: number;
     account_id?: number;
